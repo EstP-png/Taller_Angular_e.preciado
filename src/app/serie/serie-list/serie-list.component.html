@@ -1,0 +1,54 @@
+<div class="container-fluid">
+  <div class="row">
+
+    <div class="col-6">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="h4">#</th>
+            <th class="h4">Name</th>
+            <th class="h4">Channel</th>
+            <th class="h4">Seasons</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (s of series; track s) {
+            <tr (click)="onRowClick(s)" style="cursor: pointer;">
+              <td><dd>{{ s.id }}</dd></td>
+              <td><dd>{{ s.name }}</dd></td>
+              <td><dd>{{ s.channel }}</dd></td>
+              <td><dd>{{ s.seasons }}</dd></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <h4>Average seasons: {{ averageSeasons }}</h4>
+    </div>
+
+    <div class="col-6" *ngIf="selectedSerie">
+      <div class="card">
+        <div style="text-align: center;">
+          <img
+            class="card-img-top"
+            [src]="selectedSerie.poster"
+            alt="Series image"
+            style="max-width: 400px; width: 100%;">
+        </div>
+
+        <div class="card-body">
+          <h5 class="card-title">{{ selectedSerie.name }}</h5>
+
+          <div class="card-text">
+            <p>{{ selectedSerie.description }}</p>
+
+            <a [href]="selectedSerie.webpage" target="_blank">
+              {{ selectedSerie.webpage }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
